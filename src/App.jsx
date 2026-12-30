@@ -9,6 +9,7 @@ import Skills from './components/Skills.jsx'
 import About from './components/About.jsx'
 import Contact from './components/Contact.jsx'
 import PrivacyPolicy from './components/DataNotice.jsx'
+import CertificateModal from './components/CertificateModal.jsx'
 
 const PRIVACY_HASH = '#privacy-policy'
 
@@ -25,6 +26,7 @@ function ScrollProgress() {
 
 function App() {
   const [hash, setHash] = useState(window.location.hash)
+  const [showCertificate, setShowCertificate] = useState(false)
   const wasPrivacy = useRef(false)
   const isPrivacy = hash === PRIVACY_HASH
 
@@ -76,17 +78,19 @@ function App() {
           <PrivacyPolicy />
         ) : (
           <>
-            <Hero />
+            <Hero onOpenCertificate={() => setShowCertificate(true)} />
             <Services />
             <Projects />
             <Skills />
-            <About />
+            <About onOpenCertificate={() => setShowCertificate(true)} />
             <Contact />
           </>
         )}
       </main>
 
       <Footer />
+
+      <CertificateModal open={showCertificate} onClose={() => setShowCertificate(false)} />
     </MotionConfig>
   )
 }

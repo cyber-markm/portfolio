@@ -4,6 +4,7 @@ import {
   Award,
   Briefcase,
   CreditCard,
+  Eye,
   GraduationCap,
   Headset,
   ListChecks,
@@ -113,7 +114,7 @@ function ProfilePhoto() {
   )
 }
 
-function About() {
+function About({ onOpenCertificate }) {
   return (
     <section id="about" className="section" aria-labelledby="about-heading">
       <Container>
@@ -179,10 +180,16 @@ function About() {
                     <p className="journey-item__place">{place}</p>
                     {detail && <p className="journey-item__detail">{detail}</p>}
                     {award && (
-                      <p className="journey-item__award">
+                      <button
+                        type="button"
+                        className="journey-item__award journey-item__award--button"
+                        onClick={onOpenCertificate}
+                        title="View Top Agent certificate"
+                      >
                         <Award size={14} aria-hidden="true" />
-                        {award}
-                      </p>
+                        <span>{award}</span>
+                        <Eye size={13} aria-hidden="true" />
+                      </button>
                     )}
                   </div>
                 </li>

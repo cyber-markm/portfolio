@@ -5,6 +5,7 @@ import {
   Award,
   Code2,
   Compass,
+  Eye,
   Headset,
   MapPin,
   MessageCircle,
@@ -72,7 +73,7 @@ function SpotlightAvatar() {
   )
 }
 
-function Hero() {
+function Hero({ onOpenCertificate }) {
   const handleSpotlightMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect()
     const x = event.clientX - rect.left
@@ -135,10 +136,16 @@ function Hero() {
               <div>
                 <p className="spotlight-card__name">Mark Marvin Noynay</p>
                 <p className="spotlight-card__role">Web Developer · Cebu, PH</p>
-                <span className="gold-badge">
+                <button
+                  type="button"
+                  className="gold-badge gold-badge--button"
+                  onClick={onOpenCertificate}
+                  title="View certificate"
+                >
                   <Award size={12} aria-hidden="true" />
                   Top Agent Certified
-                </span>
+                  <Eye size={11} aria-hidden="true" />
+                </button>
               </div>
             </div>
 
