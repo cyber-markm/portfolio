@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bot, Code2, Pause, Play } from 'lucide-react'
+import { Bot, Code2 } from 'lucide-react'
 import Section from './Section.jsx'
 import html5 from 'devicon/icons/html5/html5-original.svg'
 import css3 from 'devicon/icons/css3/css3-original.svg'
@@ -22,21 +22,18 @@ const skills = [
 
 function Skills() {
   const [activeId, setActiveId] = useState(null)
-  const [paused, setPaused] = useState(false)
-
-  const activeSkill = skills.find((skill) => skill.id === activeId) ?? null
 
   return (
     <Section
       id="skills"
       eyebrow="Tech Stack"
       title="Tools & Technologies"
-      subtitle="The modern web stack I use to craft fast, reliable, and visually striking client experiences. Hover any tool to spotlight it."
+      subtitle="The modern web stack I use to craft fast, reliable, and visually striking client experiences."
       alt
     >
       <div className="skills-layout">
         <div className="orbit-wrap">
-          <div className={paused ? 'orbit orbit--paused' : 'orbit'} aria-hidden="true">
+          <div className="orbit" aria-hidden="true">
             <div className="orbit__outer-ring" />
             <div className="orbit__ring">
               {skills.map(({ id, short, icon, Icon }, i) => {
@@ -67,32 +64,9 @@ function Skills() {
               <Code2 size={24} aria-hidden="true" />
             </div>
           </div>
-
-          <div className="orbit-controls">
-            <button
-              type="button"
-              className="orbit__toggle"
-              onClick={() => setPaused((value) => !value)}
-              aria-pressed={paused}
-            >
-              {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-              {paused ? 'Resume orbit' : 'Pause orbit'}
-            </button>
-          </div>
         </div>
 
         <div className="skills-panel">
-          <div className="skill-callout" aria-live="polite">
-            <p className="skill-callout__eyebrow">
-              {activeSkill ? activeSkill.name : 'Spotlight'}
-            </p>
-            <p className="skill-callout__text">
-              {activeSkill
-                ? activeSkill.note
-                : 'Hover or focus a technology below to inspect how it powers my builds.'}
-            </p>
-          </div>
-
           <ul className="skill-list">
             {skills.map(({ id, name, note, icon, Icon }) => {
               const isActive = activeId === id

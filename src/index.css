@@ -1262,33 +1262,6 @@ svg {
   }
 }
 
-.skill-callout {
-  margin-bottom: 1rem;
-  padding: 0.95rem 1.15rem;
-  background: var(--accent-soft);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-}
-
-.skill-callout__eyebrow {
-  margin: 0 0 0.15rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-light);
-}
-
-:root[data-theme='light'] .skill-callout__eyebrow {
-  color: var(--accent-deep);
-}
-
-.skill-callout__text {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text);
-}
-
 .skill-list {
   display: grid;
   gap: 0.45rem;
@@ -1364,6 +1337,8 @@ svg {
   position: relative;
   width: var(--size);
   height: var(--size);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 @media (min-width: 36rem) {
@@ -1473,31 +1448,6 @@ svg {
   background: linear-gradient(135deg, var(--accent-light), var(--accent), var(--accent-deep));
   border-radius: 50%;
   box-shadow: 0 0 40px -6px var(--accent-glow), 0 0 0 8px rgba(212, 175, 55, 0.1);
-}
-
-.orbit--paused .orbit__ring,
-.orbit--paused .orbit__badge {
-  animation-play-state: paused;
-}
-
-.orbit__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.42rem 0.9rem;
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text);
-  background: var(--surface-glass);
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.orbit__toggle:hover {
-  color: var(--accent-light);
-  border-color: var(--accent);
 }
 
 @keyframes orbit-spin {
