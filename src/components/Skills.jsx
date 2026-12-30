@@ -17,6 +17,7 @@ const skills = [
   { id: 'vite', name: 'Vite', short: 'Vite', note: 'Modern tooling and optimized builds', icon: vite },
   { id: 'motion', name: 'Framer Motion', short: 'Framer', note: 'Smooth scroll reveals and micro-interactions', icon: framerMotion },
   { id: 'antigravity', name: 'Google Antigravity', short: 'Antigravity', note: 'AI-first workspace where I build, test, and ship', icon: googleAntigravity },
+  { id: 'antigravity-ide', name: 'Antigravity IDE', short: 'AGY IDE', note: 'AI-first code editor for writing, debugging, and refining code', icon: googleAntigravity },
   { id: 'ai', name: 'AI-assisted development', short: 'AI Tools', note: 'Directing AI workflows, then testing every detail', Icon: Bot },
 ]
 
