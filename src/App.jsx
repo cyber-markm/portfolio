@@ -45,7 +45,7 @@ function App() {
       return
     }
 
-    document.title = 'Mark Marvin Noynay — Web Developer & Portfolio'
+    document.title = 'Mark Marvin Noynay | Portfolio'
     if (wasPrivacy.current && hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView()
     }

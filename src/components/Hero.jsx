@@ -105,7 +105,7 @@ function Hero({ onOpenCertificate }) {
 
             <motion.p className="hero__lead" variants={riseVariants}>
               I design and build fast, high-impact websites and custom web software for businesses,
-              organizations, and communities — combining modern React engineering with clear,
+              organizations, and communities — combining AI-assisted web builds with clear,
               dependable client communication.
             </motion.p>
 
@@ -135,7 +135,7 @@ function Hero({ onOpenCertificate }) {
               </div>
               <div>
                 <p className="spotlight-card__name">Mark Marvin Noynay</p>
-                <p className="spotlight-card__role">Web Developer · Cebu, PH</p>
+                <p className="spotlight-card__role">Aspiring Builder &amp; Vibe Coder · Cebu, PH</p>
                 <button
                   type="button"
                   className="gold-badge gold-badge--button"
