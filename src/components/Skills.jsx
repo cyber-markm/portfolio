@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bot, Code2, Orbit } from 'lucide-react'
+import { Bot, Code2 } from 'lucide-react'
 import Section from './Section.jsx'
 import html5 from 'devicon/icons/html5/html5-original.svg'
 import css3 from 'devicon/icons/css3/css3-original.svg'
@@ -7,6 +7,7 @@ import javascript from 'devicon/icons/javascript/javascript-original.svg'
 import react from 'devicon/icons/react/react-original.svg'
 import vite from 'devicon/icons/vitejs/vitejs-original.svg'
 import framerMotion from 'devicon/icons/motion/motion-original.svg'
+import googleAntigravity from '../assets/google-antigravity.svg'
 
 const skills = [
   { id: 'html', name: 'HTML5', short: 'HTML5', note: 'Clean structure, accessibility, and semantics', icon: html5 },
@@ -15,7 +16,7 @@ const skills = [
   { id: 'react', name: 'React', short: 'React', note: 'Reusable components and fast interfaces', icon: react },
   { id: 'vite', name: 'Vite', short: 'Vite', note: 'Modern tooling and optimized builds', icon: vite },
   { id: 'motion', name: 'Framer Motion', short: 'Framer', note: 'Smooth scroll reveals and micro-interactions', icon: framerMotion },
-  { id: 'antigravity', name: 'Antigravity', short: 'Antigravity', note: 'AI-first workspace where I build, test, and ship', Icon: Orbit },
+  { id: 'antigravity', name: 'Google Antigravity', short: 'Antigravity', note: 'AI-first workspace where I build, test, and ship', icon: googleAntigravity },
   { id: 'ai', name: 'AI-assisted development', short: 'AI Tools', note: 'Directing AI workflows, then testing every detail', Icon: Bot },
 ]
 
