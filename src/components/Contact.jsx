@@ -1,27 +1,43 @@
 import { useState } from 'react'
-import { Check, ExternalLink, Mail, Send } from 'lucide-react'
+import { Check, Copy, ExternalLink, Mail, MapPin, Send } from 'lucide-react'
 import Section from './Section.jsx'
 
 const CONTACT_EMAIL = 'cyber.markmarvin@gmail.com'
 const FORM_ENDPOINT = ''
 
+const projectTypes = ['Business Website', 'Web App', 'Redesign', 'General Inquiry']
+
 const socials = [
-  { label: 'GitHub', url: 'https://github.com/cyber-markm' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/Mark-Marvin-N' },
-  { label: 'Facebook', url: '' },
-].filter((social) => social.url)
+  { label: 'GitHub', handle: '@cyber-markm', url: 'https://github.com/cyber-markm' },
+  { label: 'LinkedIn', handle: 'Mark-Marvin-N', url: 'https://www.linkedin.com/in/Mark-Marvin-N' },
+]
 
 function Contact() {
   const [status, setStatus] = useState('idle')
+  const [copied, setCopied] = useState(false)
+  const [projectType, setProjectType] = useState('Business Website')
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
+  }
 
   const handleSubmit = async (event) => {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
+    const selectedType = data.get('projectType') || projectType
 
     if (!FORM_ENDPOINT) {
-      const subject = encodeURIComponent(`Portfolio message from ${data.get('name')}`)
-      const body = encodeURIComponent(`${data.get('message')}\n\nFrom: ${data.get('name')} (${data.get('email')})`)
+      const subject = encodeURIComponent(`[${selectedType}] Inquiry from ${data.get('name')}`)
+      const body = encodeURIComponent(
+        `Project type: ${selectedType}\n\n${data.get('message')}\n\nFrom: ${data.get('name')} (${data.get('email')})`,
+      )
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
       setStatus('mailto')
       return
@@ -46,31 +62,49 @@ function Contact() {
   }
 
   return (
-    <Section id="contact" title="Contact">
+    <Section
+      id="contact"
+      eyebrow="Start a Project"
+      title="Let's Build Something Remarkable"
+      subtitle="Need a sharp website, a custom web app, or a luxury redesign? Tell me about your project and I'll reply promptly."
+      alt
+    >
       <div className="contact">
         <div className="contact__info">
-          <p>
-            Want to talk about a project, an opportunity, or just say hello? Send me a message and
-            I'll get back to you.
-          </p>
+          <div className="glass-card contact-email-card">
+            <div className="contact-email-card__label">
+              <Mail size={16} aria-hidden="true" />
+              Direct Email
+            </div>
+            <a className="contact-email-card__address" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
+            </a>
+            <div className="contact-email-card__actions">
+              <button type="button" className="button button--ghost button--sm" onClick={handleCopyEmail}>
+                {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                {copied ? 'Copied!' : 'Copy email'}
+              </button>
+              <span className="contact-location">
+                <MapPin size={14} aria-hidden="true" />
+                Cebu City, PH
+              </span>
+            </div>
+          </div>
 
-          <ul className="contact__links">
-            <li>
-              <a className="contact__link" href={`mailto:${CONTACT_EMAIL}`}>
-                <Mail size={18} aria-hidden="true" />
-                {CONTACT_EMAIL}
-              </a>
-            </li>
+          <ul className="contact__socials" aria-label="Social profiles">
             {socials.map((social) => (
               <li key={social.label}>
                 <a
-                  className="contact__link"
+                  className="glass-card social-card"
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <ExternalLink size={18} aria-hidden="true" />
-                  {social.label}
+                  <div>
+                    <p className="social-card__label">{social.label}</p>
+                    <p className="social-card__handle">{social.handle}</p>
+                  </div>
+                  <ExternalLink size={16} aria-hidden="true" />
                   <span className="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
@@ -78,48 +112,71 @@ function Contact() {
           </ul>
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <p className="muted contact-form__note">
-            All fields are required. I only use your details to reply to you.
-          </p>
-
+        <form className="glass-card contact-form" onSubmit={handleSubmit}>
           <div className="field">
-            <label htmlFor="contact-name">
-              Name <span className="field__required">(required)</span>
-            </label>
-            <input
-              id="contact-name"
-              className="input"
-              type="text"
-              name="name"
-              autoComplete="name"
-              required
-            />
+            <span className="field__label-text">What are we building?</span>
+            <div className="project-type-pills" role="radiogroup" aria-label="Project type">
+              {projectTypes.map((type) => {
+                const isSelected = projectType === type
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    className={isSelected ? 'type-pill is-selected' : 'type-pill'}
+                    onClick={() => setProjectType(type)}
+                  >
+                    {type}
+                  </button>
+                )
+              })}
+            </div>
+            <input type="hidden" name="projectType" value={projectType} />
           </div>
 
-          <div className="field">
-            <label htmlFor="contact-email">
-              Email address <span className="field__required">(required)</span>
-            </label>
-            <input
-              id="contact-email"
-              className="input"
-              type="email"
-              name="email"
-              autoComplete="email"
-              required
-            />
+          <div className="form-row">
+            <div className="field">
+              <label htmlFor="contact-name">
+                Name <span className="field__required">(required)</span>
+              </label>
+              <input
+                id="contact-name"
+                className="input"
+                type="text"
+                name="name"
+                autoComplete="name"
+                placeholder="Your name"
+                required
+              />
+            </div>
+
+            <div className="field">
+              <label htmlFor="contact-email">
+                Email <span className="field__required">(required)</span>
+              </label>
+              <input
+                id="contact-email"
+                className="input"
+                type="email"
+                name="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
           </div>
 
           <div className="field">
             <label htmlFor="contact-message">
-              Message <span className="field__required">(required)</span>
+              Project details <span className="field__required">(required)</span>
             </label>
             <textarea
               id="contact-message"
               className="input"
               name="message"
               rows="5"
+              placeholder="Share your goals, timeline, or any reference sites you like..."
               required
             />
           </div>
@@ -133,11 +190,14 @@ function Contact() {
             </span>
           </label>
 
-          <div>
-            <button className="button" type="submit" disabled={status === 'sending'}>
-              <Send size={18} aria-hidden="true" />
-              {status === 'sending' ? 'Sending...' : 'Send message'}
+          <div className="contact-form__submit">
+            <button className="button button--lg button--shimmer" type="submit" disabled={status === 'sending'}>
+              <Send size={17} aria-hidden="true" />
+              {status === 'sending' ? 'Sending...' : 'Send Message'}
             </button>
+            <p className="muted contact-form__note">
+              All fields are required. I only use your details to reply.
+            </p>
           </div>
 
           <div className="form-status" role="status">

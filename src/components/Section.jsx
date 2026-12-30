@@ -1,6 +1,6 @@
 import Container from './Container.jsx'
 
-function Section({ id, title, alt = false, children }) {
+function Section({ id, eyebrow, title, subtitle, alt = false, children }) {
   const headingId = `${id}-heading`
 
   return (
@@ -10,7 +10,11 @@ function Section({ id, title, alt = false, children }) {
       className={alt ? 'section section--alt' : 'section'}
     >
       <Container>
-        <h2 id={headingId}>{title}</h2>
+        <div className="section__header">
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId} className="section__title">{title}</h2>
+          {subtitle && <p className="section__subtitle">{subtitle}</p>}
+        </div>
         {children}
       </Container>
     </section>

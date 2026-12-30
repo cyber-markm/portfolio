@@ -13,13 +13,13 @@ import {
 } from 'lucide-react'
 import Container from './Container.jsx'
 
-const skills = [
+const experienceSkills = [
   { label: 'Customer service', Icon: Headset },
-  { label: 'Communication', Icon: MessageSquare },
+  { label: 'Clear communication', Icon: MessageSquare },
   { label: 'Troubleshooting', Icon: Wrench },
   { label: 'Multitasking', Icon: ListChecks },
   { label: 'Teamwork', Icon: Users },
-  { label: 'FinTech credit and subscription handling', Icon: CreditCard },
+  { label: 'FinTech credit & subscriptions', Icon: CreditCard },
 ]
 
 const journey = [
@@ -28,7 +28,7 @@ const journey = [
     period: 'Present',
     title: 'BS Information Technology',
     place: 'Cebu Roosevelt Memorial Colleges, Bogo City, Cebu',
-    detail: 'Full-time student, learning to build web software with AI assistance.',
+    detail: 'Full-time student building modern web software and client-ready interfaces.',
     award: null,
     Icon: GraduationCap,
   },
@@ -56,7 +56,7 @@ const journey = [
     period: 'May 2023 – Mar 2025',
     title: 'Customer Service Representative',
     place: 'Qualfon Philippines, Cebu City',
-    detail: 'Handled customer inquiries and resolved issues while multitasking.',
+    detail: 'Handled high-volume customer inquiries and resolved complex issues under pressure.',
     award: 'Top Agent Certification, awarded 7 August 2024',
     Icon: Briefcase,
   },
@@ -65,7 +65,7 @@ const journey = [
     period: 'Aug 2019 – Jan 2022',
     title: 'Service Crew',
     place: 'Jollibee Corp. / Topserve Solutions, Mandaue City',
-    detail: 'Took orders and assisted customers as part of a team.',
+    detail: 'Took orders and assisted customers as part of a fast-paced team.',
     award: null,
     Icon: Briefcase,
   },
@@ -82,12 +82,7 @@ const journey = [
 
 const reveal = {
   hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
-}
-
-const revealLate = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut', delay: 0.15 } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
 }
 
 function ProfilePhoto() {
@@ -120,7 +115,7 @@ function ProfilePhoto() {
 
 function About() {
   return (
-    <section id="about" className="section section--alt" aria-labelledby="about-heading">
+    <section id="about" className="section" aria-labelledby="about-heading">
       <Container>
         <div className="about-grid">
           <motion.div
@@ -129,58 +124,67 @@ function About() {
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
           >
-            <h2 id="about-heading">About Me</h2>
+            <p className="eyebrow">Background</p>
+            <h2 id="about-heading" className="section__title">About Me</h2>
 
-            <div className="about__body">
-              <ProfilePhoto />
-              <p>
-                I'm a full-time BS Information Technology student at Cebu Roosevelt Memorial
-                Colleges in Bogo City, based in Cebu City. Before studying IT full time, I worked in
-                customer service at Qualfon Philippines and Cebu Tele-Net, handling customer
-                concerns and FinTech accounts every day.
-              </p>
-              <p className="about__more">
-                That work taught me to troubleshoot, communicate clearly, and stay steady while
-                juggling several things at once. Now I'm learning to build websites and web software
-                with AI assistance, for things people around me can actually use: barangay services,
-                small businesses, and students.
-              </p>
+            <div className="about__card glass-card">
+              <div className="about__photo-frame">
+                <ProfilePhoto />
+              </div>
+
+              <div className="about__prose">
+                <p>
+                  I'm a BS Information Technology student at Cebu Roosevelt Memorial Colleges, based
+                  in Cebu City. Before studying IT full time, I spent years in customer service at
+                  Qualfon Philippines and Cebu Tele-Net managing FinTech accounts and solving real
+                  problems daily.
+                </p>
+                <p>
+                  For clients, that background is an advantage: I communicate clearly, listen
+                  closely, troubleshoot calmly, and deliver without disappearing mid-project. Today
+                  I channel that discipline into building sharp, practical websites and web apps for
+                  businesses, students, and local communities.
+                </p>
+              </div>
+
+              <h3 className="subheading">Client-ready strengths</h3>
+              <ul className="chip-list" aria-label="Skills from work experience">
+                {experienceSkills.map(({ label, Icon }) => (
+                  <li key={label} className="chip chip--gold">
+                    <Icon size={13} aria-hidden="true" />
+                    {label}
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <h3 className="subheading">Skills from work experience</h3>
-            <ul className="chip-list" aria-label="Skills from work experience">
-              {skills.map(({ label, Icon }) => (
-                <li key={label} className="chip">
-                  <Icon size={14} aria-hidden="true" />
-                  {label}
-                </li>
-              ))}
-            </ul>
           </motion.div>
 
           <motion.div
-            variants={revealLate}
+            variants={reveal}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
           >
-            <h2>Journey so far</h2>
+            <p className="eyebrow">Timeline</p>
+            <h2 className="section__title">Journey So Far</h2>
             <ol className="journey-list">
               {journey.map(({ id, period, title, place, detail, award, Icon }) => (
                 <li key={id} className="journey-item">
-                  <span className="journey-item__marker">
-                    <Icon size={13} aria-hidden="true" />
+                  <span className="journey-item__marker" aria-hidden="true">
+                    <Icon size={13} />
                   </span>
-                  <p className="journey-item__period">{period}</p>
-                  <h3 className="journey-item__title">{title}</h3>
-                  <p className="journey-item__place">{place}</p>
-                  {detail && <p className="journey-item__detail">{detail}</p>}
-                  {award && (
-                    <p className="journey-item__award">
-                      <Award size={14} aria-hidden="true" />
-                      {award}
-                    </p>
-                  )}
+                  <div className="journey-item__content">
+                    <p className="journey-item__period">{period}</p>
+                    <h3 className="journey-item__title">{title}</h3>
+                    <p className="journey-item__place">{place}</p>
+                    {detail && <p className="journey-item__detail">{detail}</p>}
+                    {award && (
+                      <p className="journey-item__award">
+                        <Award size={14} aria-hidden="true" />
+                        {award}
+                      </p>
+                    )}
+                  </div>
                 </li>
               ))}
             </ol>

@@ -1,15 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
-import { MotionConfig } from 'framer-motion'
+import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Hero from './components/Hero.jsx'
-import About from './components/About.jsx'
-import Skills from './components/Skills.jsx'
+import Services from './components/Services.jsx'
 import Projects from './components/Projects.jsx'
+import Skills from './components/Skills.jsx'
+import About from './components/About.jsx'
 import Contact from './components/Contact.jsx'
 import PrivacyPolicy from './components/DataNotice.jsx'
 
 const PRIVACY_HASH = '#privacy-policy'
+
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  })
+
+  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />
+}
 
 function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -31,7 +43,7 @@ function App() {
       return
     }
 
-    document.title = 'Mark Marvin Noynay | Portfolio'
+    document.title = 'Mark Marvin Noynay — Web Developer & Portfolio'
     if (wasPrivacy.current && hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView()
     }
@@ -45,23 +57,35 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <div className="ambient-bg" aria-hidden="true">
+        <div className="ambient-bg__orb ambient-bg__orb--one" />
+        <div className="ambient-bg__orb ambient-bg__orb--two" />
+        <div className="ambient-bg__grid" />
+      </div>
+
+      <ScrollProgress />
+
       <a className="skip-link" href="#main" onClick={handleSkip}>
         Skip to main content
       </a>
+
       <Header />
+
       <main id="main" tabIndex={-1}>
         {isPrivacy ? (
           <PrivacyPolicy />
         ) : (
           <>
             <Hero />
-            <About />
-            <Skills />
+            <Services />
             <Projects />
+            <Skills />
+            <About />
             <Contact />
           </>
         )}
       </main>
+
       <Footer />
     </MotionConfig>
   )

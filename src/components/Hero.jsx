@@ -1,107 +1,179 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Code, GraduationCap, Headset, Mail, MapPin, User } from 'lucide-react'
+import {
+  ArrowRight,
+  Award,
+  Code2,
+  Compass,
+  Headset,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Zap,
+} from 'lucide-react'
 import Container from './Container.jsx'
 
-const facts = [
-  { key: 'Based in', value: 'Cebu City, Philippines', Icon: MapPin },
-  { key: 'Studying', value: 'BS Information Technology', Icon: GraduationCap },
-  { key: 'Building', value: 'Community-focused web software', Icon: Code },
-  { key: 'Background', value: 'Customer service and troubleshooting', Icon: Headset },
+const highlights = [
+  { key: 'Focus', value: 'Business Websites & Web Apps', Icon: Code2 },
+  { key: 'Stack', value: 'React · Vite · Modern CSS', Icon: Sparkles },
+  { key: 'Communication', value: 'FinTech CSR & Top Agent Discipline', Icon: Headset },
+  { key: 'Availability', value: 'Open for Freelance & Remote', Icon: MapPin },
 ]
 
-const nameWords = ['Mark', 'Marvin', 'Noynay']
+const trustStrip = [
+  { label: 'Mobile-First UI', Icon: Smartphone },
+  { label: 'Fast Vite Builds', Icon: Zap },
+  { label: 'Direct Communication', Icon: MessageCircle },
+  { label: 'Built for Real Users', Icon: ShieldCheck },
+]
 
-const group = {
+const containerVariants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.14 } },
+  show: { transition: { staggerChildren: 0.1 } },
 }
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+const riseVariants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
 }
 
-const word = {
-  hidden: { opacity: 0, y: 40, filter: 'blur(8px)' },
+const cardVariants = {
+  hidden: { opacity: 0, y: 28, scale: 0.96 },
   show: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.9, ease: 'easeOut' },
+    scale: 1,
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 },
   },
 }
 
-const card = {
-  hidden: { opacity: 0, x: 48, scale: 0.94 },
-  show: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    transition: {
-      duration: 0.9,
-      ease: 'easeOut',
-      delay: 0.6,
-      when: 'beforeChildren',
-      staggerChildren: 0.18,
-    },
-  },
+function SpotlightAvatar() {
+  const [failed, setFailed] = useState(false)
+
+  if (failed) {
+    return (
+      <div className="spotlight-card__avatar spotlight-card__avatar--fallback" aria-hidden="true">
+        MN
+      </div>
+    )
+  }
+
+  return (
+    <img
+      className="spotlight-card__avatar"
+      src="/profile.jpg"
+      alt="Portrait of Mark Marvin Noynay"
+      width="80"
+      height="80"
+      onError={() => setFailed(true)}
+    />
+  )
 }
 
 function Hero() {
+  const handleSpotlightMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = event.clientX - rect.left
+    const y = event.clientY - rect.top
+    event.currentTarget.style.setProperty('--mx', `${x}px`)
+    event.currentTarget.style.setProperty('--my', `${y}px`)
+  }
+
   return (
     <section id="home" className="hero" aria-labelledby="hero-heading">
       <Container>
         <div className="hero__layout">
-          <motion.div className="hero__content" variants={group} initial="hidden" animate="show">
+          <motion.div
+            className="hero__content"
+            variants={containerVariants}
+            initial="hidden"
+            animate="show"
+          >
+            <motion.div className="availability-pill" variants={riseVariants}>
+              <span className="availability-pill__dot" aria-hidden="true" />
+              Available for client projects · Cebu &amp; Remote
+            </motion.div>
 
-            <motion.h1 id="hero-heading" variants={group}>
-              {nameWords.map((text, i) => (
-                <span key={text}>
-                  {i > 0 && ' '}
-                  <motion.span className="hero__word" variants={word}>
-                    {text}
-                  </motion.span>
-                </span>
-              ))}
+            <motion.h1 id="hero-heading" className="hero__title" variants={riseVariants}>
+              Websites &amp; Web Apps
+              <br />
+              Built to <span className="text-gold-gradient">Win Clients.</span>
             </motion.h1>
 
-            <motion.p className="lead" variants={item}>
-              A full-time IT student with real work experience, learning to build web software that
-              helps my community.
+            <motion.p className="hero__lead" variants={riseVariants}>
+              I design and build fast, high-impact websites and custom web software for businesses,
+              organizations, and communities — combining modern React engineering with clear,
+              dependable client communication.
             </motion.p>
 
-            <motion.div className="hero__actions" variants={item}>
-              <a className="button" href="#projects">
-                View my projects
-                <ArrowRight size={20} aria-hidden="true" />
+            <motion.div className="hero__actions" variants={riseVariants}>
+              <a className="button button--lg button--shimmer" href="#contact">
+                Start a Project
+                <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <a className="button button--ghost" href="#contact">
-                <Mail size={20} aria-hidden="true" />
-                Get in touch
+              <a className="button button--lg button--ghost" href="#projects">
+                <Compass size={18} aria-hidden="true" />
+                Upcoming Projects
               </a>
             </motion.div>
           </motion.div>
 
-          <motion.div className="player-card" variants={card} initial="hidden" animate="show">
-            <motion.p className="player-card__label" variants={item}>
-              <User size={16} aria-hidden="true" />
-              Player profile
-            </motion.p>
-            <dl className="player-card__list">
-              {facts.map(({ key, value, Icon }) => (
-                <motion.div key={key} className="player-card__item" variants={item}>
-                  <dt className="player-card__key">
-                    <span className="player-card__icon">
-                      <Icon size={20} aria-hidden="true" />
-                    </span>
-                    {key}
-                  </dt>
-                  <dd className="player-card__value">{value}</dd>
-                </motion.div>
+          <motion.div
+            className="spotlight-card"
+            variants={cardVariants}
+            initial="hidden"
+            animate="show"
+            onMouseMove={handleSpotlightMove}
+          >
+            <div className="spotlight-card__top-line" aria-hidden="true" />
+            <div className="spotlight-card__header">
+              <div className="spotlight-card__avatar-ring">
+                <SpotlightAvatar />
+              </div>
+              <div>
+                <p className="spotlight-card__name">Mark Marvin Noynay</p>
+                <p className="spotlight-card__role">Web Developer · Cebu, PH</p>
+                <span className="gold-badge">
+                  <Award size={12} aria-hidden="true" />
+                  Top Agent Certified
+                </span>
+              </div>
+            </div>
+
+            <div className="spotlight-card__divider" aria-hidden="true" />
+
+            <dl className="spotlight-card__list">
+              {highlights.map(({ key, value, Icon }) => (
+                <div key={key} className="spotlight-card__item">
+                  <span className="spotlight-card__icon" aria-hidden="true">
+                    <Icon size={16} />
+                  </span>
+                  <div>
+                    <dt className="spotlight-card__key">{key}</dt>
+                    <dd className="spotlight-card__value">{value}</dd>
+                  </div>
+                </div>
               ))}
             </dl>
           </motion.div>
         </div>
+
+        <motion.ul
+          className="trust-strip"
+          aria-label="Core capabilities"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {trustStrip.map(({ label, Icon }) => (
+            <li key={label} className="trust-strip__item">
+              <Icon size={16} aria-hidden="true" />
+              <span>{label}</span>
+            </li>
+          ))}
+        </motion.ul>
       </Container>
     </section>
   )

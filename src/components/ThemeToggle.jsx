@@ -4,9 +4,7 @@ import { Moon, Sun } from 'lucide-react'
 const STORAGE_KEY = 'theme'
 
 function getInitialTheme() {
-  const current = document.documentElement.dataset.theme
-  if (current === 'light' || current === 'dark') return current
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 }
 
 function ThemeToggle() {
@@ -32,8 +30,9 @@ function ThemeToggle() {
       className="theme-button"
       onClick={toggle}
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      {theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+      {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
     </button>
   )
 }
