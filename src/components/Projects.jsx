@@ -93,13 +93,11 @@ function Projects() {
             </a>
             <a
               className="button button--ghost"
-              href="https://github.com/cyber-markm/Talk2Me/releases/latest/download/Talk2Me.apk"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="https://talk2me-self.vercel.app/Talk2Me.apk"
+              download="Talk2Me.apk"
             >
               <Smartphone size={16} aria-hidden="true" />
               Download Android APK
-              <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
             <a
               className="button button--ghost"
